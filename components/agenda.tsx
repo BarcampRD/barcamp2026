@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
 import { AGENDA, AGENDA_ROOMS, type AgendaBlock, type TimeRange } from "@/config/agenda";
+import { isEventOver } from "@/config/event-stages";
 
 /** "14:40" pasa a { clock: "2:40", meridiem: "PM" }, el formato del resto del sitio. */
 function to12h(hhmm: string) {
@@ -82,10 +83,12 @@ export function Agenda() {
           </h3>
         </div>
 
-        <p className="ag-note">
-          <span className="ag-note-dot" aria-hidden="true" />
-          Propuesta de horario: puede tener ajustes.
-        </p>
+        {!isEventOver && (
+          <p className="ag-note">
+            <span className="ag-note-dot" aria-hidden="true" />
+            Propuesta de horario: puede tener ajustes.
+          </p>
+        )}
       </div>
 
       <Reveal>

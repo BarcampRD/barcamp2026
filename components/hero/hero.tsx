@@ -78,35 +78,38 @@ export function Hero() {
             Código,<br />Conexión<br /><RotatingWord />
           </div>
 
-          <div className="mt-[clamp(20px,3.6vh,40px)] flex flex-wrap gap-3 items-center">
-            {showRegister && (
-              <a
-                href={REGISTRATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                Inscríbete
-                <span className="btn-arrow">
-                  <Icons.Arrow />
-                </span>
-              </a>
-            )}
+          {/* Sin botones la fila no se pinta: vacía, sumaba su margen al hueco. */}
+          {(showRegister || showCallForSpeakers) && (
+            <div className="mt-[clamp(20px,3.6vh,40px)] flex flex-wrap gap-3 items-center">
+              {showRegister && (
+                <a
+                  href={REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  Inscríbete
+                  <span className="btn-arrow">
+                    <Icons.Arrow />
+                  </span>
+                </a>
+              )}
 
-            {showCallForSpeakers && (
-              <a
-                href={CFP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={showRegister ? "btn btn-glass" : "btn btn-primary"}
-              >
-                Propón tu charla
-                <span className="btn-arrow">
-                  <Icons.Arrow />
-                </span>
-              </a>
-            )}
-          </div>
+              {showCallForSpeakers && (
+                <a
+                  href={CFP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={showRegister ? "btn btn-glass" : "btn btn-primary"}
+                >
+                  Propón tu charla
+                  <span className="btn-arrow">
+                    <Icons.Arrow />
+                  </span>
+                </a>
+              )}
+            </div>
+          )}
 
           <Countdown />
         </div>
