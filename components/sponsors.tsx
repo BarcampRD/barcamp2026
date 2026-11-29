@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
-import { currentFeatures } from "@/config/event-stages";
+import { currentFeatures, isEventOver } from "@/config/event-stages";
 import {
   COMMUNITY_PARTNERS,
   SPONSORS,
@@ -167,7 +167,7 @@ export function Sponsors() {
                 lineHeight: 0.92,
               }}
             >
-              Quienes hacen{" "}<br />
+              Quienes {isEventOver ? "hicieron" : "hacen"}{" "}<br />
               posible el evento.
             </h2>
           </div>
