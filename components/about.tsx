@@ -60,69 +60,71 @@ export function About() {
           {/* Card de detalles */}
           <Reveal delay={120}>
             <div className="glass p-8 rounded-[var(--radius-lg)] grid gap-6">
-              {/* Precio early bird */}
-              <div className="price-feature">
-                <div className="flex justify-between items-baseline mb-1 relative">
-                  <span
-                    className="font-mono text-ink-2"
-                    style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase" }}
-                  >
-                    Boleto general
-                  </span>
-                  <span
-                    className="font-mono text-ink-2 line-through"
-                    style={{ fontSize: "0.78rem" }}
-                  >
-                    RD$ {previousPrice}
-                  </span>
-                </div>
-
-                <div
-                  className="flex items-start gap-2 relative"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 700,
-                    letterSpacing: "-0.04em",
-                    lineHeight: 0.95,
-                  }}
-                >
-                  <span className="text-ink-2 pt-[0.6em]" style={{ fontSize: "1.4rem" }}>
-                    RD$
-                  </span>
-                  <span
-                    className="text-ink-0"
-                    style={{
-                      fontSize: "clamp(3.5rem, 6vw, 4.8rem)",
-                      fontVariantNumeric: "tabular-nums",
-                      textShadow: "var(--price-number-shadow)",
-                    }}
-                  >
-                    {price}
-                  </span>
-                </div>
-
-                <div className="mt-2 relative">
-                  <span
-                    className="font-mono text-red-0"
-                    style={{ fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase" }}
-                  >
-                    Early bird · cupos limitados
-                  </span>
-                </div>
-              </div>
-
-              {/* El precio sin forma de pagarlo obligaba a bajar hasta el final
-                  de la página: la acción vive junto al número. */}
               {showTicketPurchase && (
-                <a
-                  href={REGISTRATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary justify-center"
-                >
-                  Inscríbete
-                  <span className="btn-arrow"><Icons.Arrow /></span>
-                </a>
+                <>
+                  {/* Precio early bird */}
+                  <div className="price-feature">
+                    <div className="flex justify-between items-baseline mb-1 relative">
+                      <span
+                        className="font-mono text-ink-2"
+                        style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase" }}
+                      >
+                        Boleto general
+                      </span>
+                      <span
+                        className="font-mono text-ink-2 line-through"
+                        style={{ fontSize: "0.78rem" }}
+                      >
+                        RD$ {previousPrice}
+                      </span>
+                    </div>
+
+                    <div
+                      className="flex items-start gap-2 relative"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontWeight: 700,
+                        letterSpacing: "-0.04em",
+                        lineHeight: 0.95,
+                      }}
+                    >
+                      <span className="text-ink-2 pt-[0.6em]" style={{ fontSize: "1.4rem" }}>
+                        RD$
+                      </span>
+                      <span
+                        className="text-ink-0"
+                        style={{
+                          fontSize: "clamp(3.5rem, 6vw, 4.8rem)",
+                          fontVariantNumeric: "tabular-nums",
+                          textShadow: "var(--price-number-shadow)",
+                        }}
+                      >
+                        {price}
+                      </span>
+                    </div>
+
+                    <div className="mt-2 relative">
+                      <span
+                        className="font-mono text-red-0"
+                        style={{ fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase" }}
+                      >
+                        Early bird · cupos limitados
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* El precio sin forma de pagarlo obligaba a bajar hasta el final
+                      de la página: la acción vive junto al número. */}
+                  <a
+                    href={REGISTRATION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary justify-center"
+                  >
+                    Inscríbete
+                    <span className="btn-arrow"><Icons.Arrow /></span>
+                  </a>
+                </>
               )}
 
               {/* Filas de info */}

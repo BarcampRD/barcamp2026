@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/ui/reveal";
 import { Icons } from "@/components/icons";
 import { MapEmbed } from "@/components/ui/map-embed";
+import { isEventOver } from "@/config/event-stages";
 
 const DETAILS = [
   { k: "Institución", v: "PUCMM" },
@@ -31,7 +32,7 @@ export function Location() {
                 lineHeight: 0.92,
               }}
             >
-              Te esperamos{" "}<br />
+              {isEventOver ? "Nos vimos" : "Te esperamos"}{" "}<br />
               en la <span className="text-red-0">PUCMM</span>.
             </h2>
           </div>

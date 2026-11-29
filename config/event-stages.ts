@@ -98,6 +98,9 @@ export const STAGE_FEATURES: Record<EventStage, EventFeatures> = {
 
 // La etapa viaja dentro del build: `NEXT_PUBLIC_EVENT_STAGE` se lee al compilar
 // y la imagen de Docker no la define, así que en producción manda este valor.
-const CURRENT_STAGE = (process.env.NEXT_PUBLIC_EVENT_STAGE as EventStage) || 'TICKETS_SALE';
+const CURRENT_STAGE = (process.env.NEXT_PUBLIC_EVENT_STAGE as EventStage) || 'POST_EVENT';
 
 export const currentFeatures = STAGE_FEATURES[CURRENT_STAGE];
+
+/** El evento ya pasó: los textos que lo anunciaban se leen en pasado. */
+export const isEventOver = CURRENT_STAGE === 'POST_EVENT';
